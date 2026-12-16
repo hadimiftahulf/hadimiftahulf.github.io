@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { projectsData, type ProjectItem } from "@/data/projects";
@@ -63,9 +63,7 @@ function FlyCard({
   total,
   scrollYProgress,
   reduceMotion,
-  isFocused,
-  onFocusCard,
-  onBlurCard,
+  onKeyboardFocus,
   onSelect,
   language,
 }: {
@@ -74,9 +72,7 @@ function FlyCard({
   total: number;
   scrollYProgress: MotionValue<number>;
   reduceMotion: boolean | null;
-  isFocused: boolean;
-  onFocusCard: (index: number) => void;
-  onBlurCard: () => void;
+  onKeyboardFocus: (index: number) => void;
   onSelect: (project: ProjectItem) => void;
   language: "en" | "id";
 }) {
@@ -97,26 +93,30 @@ function FlyCard({
     return Math.max(0, Math.min(1, d < 0 ? 1 + d * 4 : 1 - (d - 0.2) * 0.6));
   });
 
-  const caption = language === "en" ? item.captionEn : item.captionId;
+  // Always prioritize the active focal card over fading passed cards so hidden
+  // cards never intercept clicks or visually layer over foreground cards.
+  const zIndex = useTransform(scrollYProgress, (p) => {
+    const d = index - p * span;
+    const penalty = d < 0 ? Math.abs(d) * 40 : Math.abs(d) * 20;
+    return Math.round(100 - Math.min(penalty, 95));
+  });
 
-  const focusedTransform =
-    "translate3d(-50%, -50%, 0) translate3d(0, 0, 0) rotateY(0deg)";
+  const pointerEvents = useTransform(opacity, (v) =>
+    v <= 0.05 ? "none" : "auto"
+  );
+
+  const caption = language === "en" ? item.captionEn : item.captionId;
 
   return (
     <motion.article
       style={
         reduceMotion
           ? undefined
-          : isFocused
-          ? {
-              transform: focusedTransform,
-              opacity: 1,
-              zIndex: 200,
-            }
           : {
               transform,
               opacity,
-              zIndex: 100 - index,
+              zIndex,
+              pointerEvents,
             }
       }
       className={
@@ -127,8 +127,7 @@ function FlyCard({
     >
       <button
         type="button"
-        onFocus={() => onFocusCard(index)}
-        onBlur={onBlurCard}
+        onFocus={() => onKeyboardFocus(index)}
         onClick={() => onSelect(item.project)}
         aria-label={`${item.project.title} - ${caption}`}
         className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] text-left shadow-[0_32px_70px_-18px_rgba(0,0,0,0.45)] focus-visible:outline-2 focus-visible:outline-[#0071e3] dark:shadow-[0_40px_80px_rgba(0,0,0,0.85)] dark:focus-visible:outline-[#2997ff]"
@@ -165,12 +164,28 @@ export function FlyShowcase() {
   const { language } = useLanguage();
   const reduceMotion = useReducedMotion();
   const containerRef = useRef<HTMLElement>(null);
-  const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
+  const isTabNavigationRef = useRef(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      isTabNavigationRef.current = event.key === "Tab";
+    };
+    const handlePointerDown = () => {
+      isTabNavigationRef.current = false;
+    };
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    window.addEventListener("pointerdown", handlePointerDown, true);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown, true);
+      window.removeEventListener("pointerdown", handlePointerDown, true);
+    };
+  }, []);
 
   const items: ResolvedFlyItem[] = FLY_ITEMS.map((spec) => {
     const project = projectsData.find((p) => p.id === spec.projectId);
@@ -178,6 +193,23 @@ export function FlyShowcase() {
     const imgSrc = project.images[spec.imageIndex] ?? project.images[0] ?? "";
     return { ...spec, project, imgSrc };
   }).filter((item): item is ResolvedFlyItem => Boolean(item));
+
+  const scrollCardIntoView = (cardIndex: number) => {
+    if (!isTabNavigationRef.current || reduceMotion || !containerRef.current) {
+      return;
+    }
+    isTabNavigationRef.current = false;
+    const rect = containerRef.current.getBoundingClientRect();
+    const scrollable = containerRef.current.offsetHeight - window.innerHeight;
+    if (scrollable <= 0 || rect.height <= 0) return;
+
+    const ratio = items.length > 1 ? cardIndex / (items.length - 1) : 0;
+    const sectionTop = rect.top + window.scrollY;
+    window.scrollTo({
+      top: sectionTop + scrollable * ratio,
+      behavior: "smooth",
+    });
+  };
 
   const openProjectModal = (project: ProjectItem) => {
     window.dispatchEvent(new CustomEvent("portfolio:open", { detail: project }));
@@ -207,9 +239,7 @@ export function FlyShowcase() {
             total={items.length}
             scrollYProgress={scrollYProgress}
             reduceMotion={reduceMotion}
-            isFocused={focusedIndex === i}
-            onFocusCard={setFocusedIndex}
-            onBlurCard={() => setFocusedIndex(null)}
+            onKeyboardFocus={scrollCardIntoView}
             onSelect={openProjectModal}
             language={language}
           />

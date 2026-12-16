@@ -203,6 +203,23 @@ describe("PortfolioExplorer, ExperienceTimeline & Navbar interactions (AC-3, AC-
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
+    const flySection = screen.getByLabelText("Featured works showcase");
+    const verixFlyBtn = within(flySection).getByRole("button", {
+      name: /Verix Operations Dashboard/i,
+    });
+    const verixArticle = verixFlyBtn.closest("article");
+    expect(verixArticle).not.toBeNull();
+    const initialVerixTransform = verixArticle!.style.transform;
+
+    verixFlyBtn.focus();
+    fireEvent.click(verixFlyBtn);
+    const flyModal = screen.getByRole("dialog");
+    expect(within(flyModal).getByText("Verix Operations Dashboard")).toBeInTheDocument();
+    fireEvent.click(within(flyModal).getByRole("button", { name: /Close dialog/i }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(verixFlyBtn);
+    expect(verixArticle!.style.transform).toBe(initialVerixTransform);
+
     expect(
       screen.getAllByRole("button", { name: /^Prev$/i }).length
     ).toBeGreaterThan(0);

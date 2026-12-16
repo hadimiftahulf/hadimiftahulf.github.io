@@ -94,7 +94,7 @@ export function useAccessibleModal(
       }
       window.removeEventListener("keydown", handleKeyDown);
       if (previousActive && document.body.contains(previousActive)) {
-        previousActive.focus();
+        previousActive.focus({ preventScroll: true });
       }
     };
   }, [isOpen, dialogRef, initialFocusRef]);
