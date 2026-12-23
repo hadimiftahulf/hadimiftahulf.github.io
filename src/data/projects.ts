@@ -108,32 +108,32 @@ export const companyDirectory: CompanyMeta[] = [
   {
     id: "revorma",
     name: "PT. Revorma",
-    period: "Sep 2023 - Feb 2024",
-    role: { en: "Fullstack JavaScript (Next.js)", id: "Fullstack JavaScript (Next.js)" },
+    period: "Aug 2023 - Jan 2024",
+    role: { en: "Full-Stack Developer (Freelance)", id: "Full-Stack Developer (Freelance)" },
   },
   {
     id: "anggada",
     name: "PT. Anggada Duta Wisesa",
-    period: "Sep 2022 - Jul 2023",
-    role: { en: "Frontend JavaScript (Next.js)", id: "Frontend JavaScript (Next.js)" },
+    period: "Nov 2022 - May 2023",
+    role: { en: "Frontend Web Developer (Contract)", id: "Frontend Web Developer (Kontrak)" },
   },
   {
     id: "wlb",
     name: "Work Life & Beyond",
-    period: "Jan 2020 - Aug 2022",
-    role: { en: "Frontend JavaScript (React.js)", id: "Frontend JavaScript (React.js)" },
+    period: "Jan 2020 - Jul 2022",
+    role: { en: "Frontend Engineer", id: "Frontend Engineer" },
   },
   {
     id: "cyber_blitz",
     name: "Cyber Blitz Nusantara",
-    period: "Jan 2018 - Jun 2020",
-    role: { en: "Fullstack PHP, Support Engineer", id: "Fullstack PHP, Support Engineer" },
+    period: "Jan 2018 - Jan 2020",
+    role: { en: "Web Programmer", id: "Web Programmer" },
   },
   {
     id: "inrelt",
     name: "PT. Inrelt",
-    period: "Jan 2017 - Dec 2017",
-    role: { en: "Fullstack PHP, Support Engineer", id: "Fullstack PHP, Support Engineer" },
+    period: "Jan 2017 - Sep 2017",
+    role: { en: "Full-Stack Developer (Contract)", id: "Full-Stack Developer (Kontrak)" },
   },
 ];
 
@@ -436,7 +436,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "ids-odoo-addons",
-    title: "Odoo Add-ons (CVSA & KMCL) + JWT APIs",
+    title: "Odoo Add-ons (CVSA, KMCL & BSM) + JWT APIs",
     group: "office",
     companyId: "ids",
     tier: "standard",
@@ -444,8 +444,8 @@ export const projectsData: ProjectItem[] = [
     year: "2024 - 2025",
     role: { en: "Full-Stack & Odoo Developer", id: "Full-Stack & Odoo Developer" },
     summary: {
-      en: "Custom Python add-ons on Odoo for enterprise clients CVSA and KMCL focused on Role-Based Access Control (RBAC), project management workflows, and JWT-authenticated web services.",
-      id: "Pengembangan add-on Odoo berbahasa Python untuk klien CVSA dan KMCL dengan fokus pada kontrol akses RBAC, manajemen proyek, serta web service berautentikasi JWT.",
+      en: "Custom Python add-ons on Odoo for clients CVSA, KMCL, and BSM focused on Role-Based Access Control (RBAC), project management workflows, and JWT-authenticated web services.",
+      id: "Pengembangan add-on Odoo berbahasa Python untuk klien CVSA, KMCL, dan BSM dengan fokus pada kontrol akses RBAC, manajemen proyek, serta web service berautentikasi JWT.",
     },
     architectureNote: {
       en: "Extended core Odoo models and security rules in Python paired with stateless JWT API endpoints.",
@@ -516,7 +516,7 @@ export const projectsData: ProjectItem[] = [
   },
 
   // =========================================================================
-  // 2. OFFICE WORK - PT. REVORMA (SEP 2023 - FEB 2024)
+  // 2. OFFICE WORK - PT. REVORMA (AUG 2023 - JAN 2024)
   // =========================================================================
   {
     id: "revorma-ppob-ticketing",
@@ -526,10 +526,10 @@ export const projectsData: ProjectItem[] = [
     tier: "standard",
     privacy: "nda_summary",
     year: "2023 - 2024",
-    role: { en: "Fullstack JavaScript (Next.js)", id: "Fullstack JavaScript (Next.js)" },
+    role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
     summary: {
-      en: "Led migration of an internal PPOB (Payment Point Online Bank) platform from CodeIgniter to Next.js, and built an agricultural ticketing system with real-time tracking and automated notifications.",
-      id: "Memimpin migrasi platform PPOB internal dari CodeIgniter ke Next.js serta membangun sistem tiket sektor pertanian dengan pelacakan real-time dan notifikasi otomatis.",
+      en: "Migrated an internal PPOB (Payment Point Online Bank) platform from CodeIgniter to Next.js, and built an agricultural ticketing system with real-time tracking and automated notifications.",
+      id: "Memigrasikan platform PPOB internal dari CodeIgniter ke Next.js serta membangun sistem tiket sektor pertanian dengan pelacakan real-time dan notifikasi otomatis.",
     },
     architectureNote: {
       en: "Modernized legacy server-rendered workflows into modular Next.js pages with cleaner state and error resilience.",
@@ -540,31 +540,31 @@ export const projectsData: ProjectItem[] = [
   },
 
   // =========================================================================
-  // 2. OFFICE WORK - PT. ANGGADA DUTA WISESA (SEP 2022 - JUL 2023)
+  // 2. OFFICE WORK - PT. ANGGADA DUTA WISESA (NOV 2022 - MAY 2023)
   // =========================================================================
   {
     id: "anggada-laravel-nextjs",
-    title: "Internal Enterprise Laravel-to-Next.js Migration",
+    title: "Internal Procurement App Frontend",
     group: "office",
     companyId: "anggada",
     tier: "standard",
     privacy: "nda_summary",
     year: "2022 - 2023",
-    role: { en: "Frontend JavaScript (Next.js)", id: "Frontend JavaScript (Next.js)" },
+    role: { en: "Frontend Web Developer", id: "Frontend Web Developer" },
     summary: {
-      en: "Migrated internal Laravel systems to Next.js, researched and recommended JavaScript frontend architectures, and integrated design and backend API contracts.",
-      id: "Memigrasikan sistem internal berbasis Laravel ke Next.js, melakukan riset pemilihan framework frontend, dan mengintegrasikan antarmuka dengan tim desain serta backend.",
+      en: "Built the user interface of an internal procurement application with Next.js and Ant Design, and researched frontend technologies for the team.",
+      id: "Membangun tampilan aplikasi pengadaan internal dengan Next.js dan Ant Design, serta melakukan riset teknologi frontend untuk tim.",
     },
     architectureNote: {
-      en: "Decoupled frontend presentation from Laravel monoliths to boost UI responsiveness and maintainability.",
-      id: "Memisahkan layer frontend dari monolit Laravel untuk meningkatkan responsivitas dan kemudahan pemeliharaan.",
+      en: "Next.js pages composed from Ant Design components.",
+      id: "Halaman Next.js yang disusun dari komponen Ant Design.",
     },
-    stack: ["Next.js", "React.js", "JavaScript", "Laravel"],
+    stack: ["Next.js", "React.js", "JavaScript", "Ant Design"],
     images: [],
   },
 
   // =========================================================================
-  // 2. OFFICE WORK - WORK LIFE & BEYOND (JAN 2020 - AUG 2022)
+  // 2. OFFICE WORK - WORK LIFE & BEYOND (JAN 2020 - JUL 2022)
   // =========================================================================
   {
     id: "wlb-business-trip-vendor",
@@ -574,14 +574,14 @@ export const projectsData: ProjectItem[] = [
     tier: "featured",
     privacy: "legacy_safe",
     year: "2020 - 2022",
-    role: { en: "Frontend JavaScript Lead (React.js)", id: "Frontend JavaScript Lead (React.js)" },
+    role: { en: "Frontend Engineer", id: "Frontend Engineer" },
     summary: {
-      en: "Led React.js frontend development for the Business Trip, Vendor Marketplace/E-Commerce, Daily Task, and Attendance modules, translating Zeplin and Figma designs with GraphQL integration.",
-      id: "Memimpin pengembangan frontend React.js untuk modul Business Trip, Vendor E-Commerce, Daily Task, dan Attendance dari desain Zeplin/Figma dengan integrasi GraphQL.",
+      en: "Built the React.js frontend of the Business Trip and Vendor Marketplace/E-Commerce modules from Zeplin and Figma designs with GraphQL integration, and supported the team on the Daily Task and Attendance modules.",
+      id: "Membangun frontend React.js untuk modul Business Trip dan Vendor E-Commerce dari desain Zeplin/Figma dengan integrasi GraphQL, serta membantu tim di modul Daily Task dan Attendance.",
     },
     architectureNote: {
-      en: "Built responsive Material UI component workflows and fixed key rendering bottlenecks in daily workforce modules.",
-      id: "Menggunakan Material UI dan GraphQL serta mengoptimalkan bottleneck performa pada modul operasional harian.",
+      en: "Responsive Material UI components connected to GraphQL APIs.",
+      id: "Komponen Material UI responsif yang terhubung ke API GraphQL.",
     },
     stack: ["React.js", "Material UI", "GraphQL", "JavaScript"],
     images: [
@@ -591,7 +591,7 @@ export const projectsData: ProjectItem[] = [
   },
 
   // =========================================================================
-  // 2. OFFICE WORK - CYBER BLITZ NUSANTARA (JAN 2018 - JUN 2020)
+  // 2. OFFICE WORK - CYBER BLITZ NUSANTARA (JAN 2018 - JAN 2020)
   // =========================================================================
   {
     id: "cbn-telkom-suite",
@@ -601,9 +601,9 @@ export const projectsData: ProjectItem[] = [
     tier: "featured",
     privacy: "legacy_safe",
     year: "2018 - 2020",
-    role: { en: "Fullstack PHP Developer", id: "Fullstack PHP Developer" },
+    role: { en: "Web Programmer", id: "Web Programmer" },
     summary: {
-      en: "Developed core backend and enterprise modules for Telkom Indonesia: HONORIS (partner payroll/BOD reporting), SKI-NKI (employee performance evaluation), PKBL CMS portal, RBAC Dashboard, and HRM Komodo plus Pertamina, Garuda, and Jasa Marga HRM profiles.",
+      en: "Developed modules for Telkom Indonesia: HONORIS (partner payroll/BOD reporting), SKI-NKI (employee performance evaluation), PKBL CMS portal, RBAC Dashboard, and HRM Komodo plus Pertamina, Garuda, and Jasa Marga HRM profiles.",
       id: "Mengembangkan sistem enterprise untuk Telkom Indonesia: HONORIS (penggajian mitra/BOD), SKI-NKI (penilaian kinerja karyawan), CMS PKBL, Dasbor RBAC, HRM Komodo, serta modul HRM Pertamina, Garuda, dan Jasa Marga.",
     },
     architectureNote: {
@@ -619,7 +619,7 @@ export const projectsData: ProjectItem[] = [
   },
 
   // =========================================================================
-  // 2. OFFICE WORK - PT. INRELT (JAN 2017 - DEC 2017)
+  // 2. OFFICE WORK - PT. INRELT (JAN 2017 - SEP 2017)
   // =========================================================================
   {
     id: "inrelt-panic-button",
@@ -629,14 +629,14 @@ export const projectsData: ProjectItem[] = [
     tier: "featured",
     privacy: "legacy_safe",
     year: "2017",
-    role: { en: "Backend Web Developer", id: "Backend Web Developer" },
+    role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
     summary: {
-      en: "Built the backend dispatch and verification platform for Polda Bengkulu and Polda Kalimantan Tengah Panic Button systems, routing citizen emergency coordinates to the nearest police precinct (featured on national TV program 86).",
-      id: "Membangun backend verifikasi & pusat kendali aplikasi Panic Button Polda Bengkulu dan Polda Kalimantan Tengah untuk meneruskan titik lokasi laporan darurat masyarakat ke polres terdekat (sempat tayang di acara TV 86).",
+      en: "Fixed bugs in the web application behind the Polda Bengkulu and Polda Kalimantan Tengah Panic Button systems, which forward citizen emergency reports to the nearest police precinct.",
+      id: "Memperbaiki bug pada aplikasi web Panic Button Polda Bengkulu dan Polda Kalimantan Tengah, yang meneruskan laporan darurat masyarakat ke polres terdekat.",
     },
     architectureNote: {
-      en: "PHP Native, MySQL, jQuery, and push-notification dispatch dashboard designed for rapid emergency triage.",
-      id: "Menggunakan PHP Native, MySQL, jQuery, dan dashboard peta/notifikasi cepat untuk tim komando.",
+      en: "PHP Native, MySQL, and jQuery application with a map and notification dashboard.",
+      id: "Aplikasi PHP Native, MySQL, dan jQuery dengan dashboard peta dan notifikasi.",
     },
     stack: ["PHP Native", "MySQL", "jQuery", "Bootstrap"],
     images: [
@@ -652,10 +652,10 @@ export const projectsData: ProjectItem[] = [
     tier: "standard",
     privacy: "legacy_safe",
     year: "2017",
-    role: { en: "Fullstack PHP Developer", id: "Fullstack PHP Developer" },
+    role: { en: "Full-Stack Developer", id: "Full-Stack Developer" },
     summary: {
-      en: "Delivered Polres Metro Jakarta Timur SKCK/document portal (solo), PT Pupuk Kujang catalog/admin dashboard, Adalook e-commerce backend, SIMRS bug fixes, and fingerprint-integrated payroll HRIS apps (IC Finance, IC PO, PT Fajar).",
-      id: "Mengerjakan portal persuratan/SKCK Polres Metro Jakarta Timur (mandiri), dashboard admin PT Pupuk Kujang, backend e-commerce Adalook, dukungan SIMRS, serta sistem absensi fingerprint & slip gaji HRIS (IC Finance, IC PO, PT Fajar).",
+      en: "Worked on the Polres Metro Jakarta Timur SKCK/document portal, PT Pupuk Kujang catalog/admin dashboard, Adalook e-commerce backend, SIMRS bug fixes, and fingerprint-integrated payroll HRIS apps (IC Finance, IC PO, PT Fajar).",
+      id: "Mengerjakan portal persuratan/SKCK Polres Metro Jakarta Timur, dashboard admin PT Pupuk Kujang, backend e-commerce Adalook, dukungan SIMRS, serta sistem absensi fingerprint & slip gaji HRIS (IC Finance, IC PO, PT Fajar).",
     },
     architectureNote: {
       en: "CodeIgniter and PHP Native applications with MySQL reporting and role-gated administrative workflows.",

@@ -217,8 +217,8 @@ export const profileData = {
         },
         {
           label: "LinkedIn",
-          value: "linkedin.com/in/hadi-miftahul-fadly",
-          href: "https://www.linkedin.com/in/hadi-miftahul-fadly",
+          value: "linkedin.com/in/hadi-miftahul-fadly-4a923b183",
+          href: "https://www.linkedin.com/in/hadi-miftahul-fadly-4a923b183",
           kind: "linkedin",
         },
         {
@@ -372,8 +372,8 @@ export const profileData = {
         },
         {
           label: "LinkedIn",
-          value: "linkedin.com/in/hadi-miftahul-fadly",
-          href: "https://www.linkedin.com/in/hadi-miftahul-fadly",
+          value: "linkedin.com/in/hadi-miftahul-fadly-4a923b183",
+          href: "https://www.linkedin.com/in/hadi-miftahul-fadly-4a923b183",
           kind: "linkedin",
         },
         {
