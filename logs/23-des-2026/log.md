@@ -12,3 +12,9 @@
 - **Apa yang berubah:** tanggal kerja, nama jabatan, dan uraian pekerjaan di 5 perusahaan lama (Revorma, Anggada, Work Life & Beyond, Cyber Blitz, Inrelt) sekarang sama dengan CV dan LinkedIn. Alamat LinkedIn juga sudah dibetulkan.
 - **Kenapa:** sebelumnya halaman, CV, dan LinkedIn menampilkan data yang berbeda-beda.
 - **Dampak untuk pengunjung:** informasi yang dibaca di halaman, CV, dan LinkedIn konsisten, dan tombol LinkedIn membuka profil yang benar.
+
+## Level bahasa Inggris di CV diperbarui
+
+- **Apa yang berubah:** CV sekarang menulis kemampuan bahasa Inggris "Basic (reading technical documentation)", sebelumnya "Intermediate".
+- **Kenapa:** supaya sesuai dengan kemampuan sebenarnya.
+- **Dampak untuk pengunjung:** perekrut yang mengunduh CV mendapat informasi yang akurat.
